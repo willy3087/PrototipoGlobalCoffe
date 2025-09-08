@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2D3748;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4A5568;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#gradient)"/>
+  <rect x="50" y="50" width="700" height="500" fill="#FFEAA7" rx="8" opacity="0.1"/>
+  <circle cx="400" cy="200" r="60" fill="#FFEAA7" opacity="0.3"/>
+  <text x="400" y="320" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#FFEAA7" text-anchor="middle">
+    CustomIcons
+  </text>
+  <text x="400" y="360" font-family="Arial, sans-serif" font-size="16" fill="#E2E8F0" text-anchor="middle" opacity="0.8">
+    GlobalCoffee Design System
+  </text>
+  <rect x="320" y="420" width="160" height="40" rx="4" fill="#FFEAA7" opacity="0.2"/>
+  <text x="400" y="445" font-family="Arial, sans-serif" font-size="14" fill="#FFEAA7" text-anchor="middle">
+    Component Preview
+  </text>
+</svg>

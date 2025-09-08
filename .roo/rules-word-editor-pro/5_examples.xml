@@ -1,0 +1,566 @@
+<word_editor_examples>
+  <overview>
+    Exemplos práticos completos de uso do Word Editor Pro.
+    Cada exemplo inclui cenário real, código completo e resultados esperados.
+  </overview>
+
+  <example name="documento_relatorio_tecnico" complexity="intermediate">
+    <scenario>
+      <description>Converter markdown de análise técnica para documento Word formatado</description>
+      <input>Arquivo markdown com estrutura de relatório técnico</input>
+      <output>Documento DOCX profissionalmente formatado com estilos ABNT</output>
+      <context>Projeto GlobalCoffee - Análise de dados</context>
+    </scenario>
+
+    <complete_workflow>
+      <step number="1" phase="context_recovery">
+        <title>Recuperar Contexto do Memory MCP</title>
+        <code>
+          <![CDATA[
+<use_mcp_tool>
+<server_name>memory</server_name>
+<tool_name>search_nodes</tool_name>
+<arguments>
+{
+  "query": "GlobalCoffee relatório análise técnica"
+}
+</arguments>
+</use_mcp_tool>
+          ]]>
+        </code>
+        <expected_result>IDs de documentos relacionados e templates anteriores</expected_result>
+      </step>
+
+      <step number="2" phase="context_analysis">
+        <title>Analisar Grafo de Relações</title>
+        <code>
+          <![CDATA[
+<use_mcp_tool>
+<server_name>memory</server_name>
+<tool_name>read_graph</tool_name>
+<arguments>
+{}
+</arguments>
+</use_mcp_tool>
+          ]]>
+        </code>
+        <purpose>Entender relação entre documentos do projeto</purpose>
+      </step>
+
+      <step number="3" phase="document_creation">
+        <title>Criar Documento Base</title>
+        <code>
+          <![CDATA[
+<use_mcp_tool>
+<server_name>word-document-server</server_name>
+<tool_name>create_document</tool_name>
+<arguments>
+{
+  "filename": "apps/react-dashboard/docs/Analise_Tecnica_GlobalCoffee.docx",
+  "title": "Análise Técnica - Sistema GlobalCoffee Dashboard",
+  "author": "eLai Agent - Word Editor Pro"
+}
+</arguments>
+</use_mcp_tool>
+          ]]>
+        </code>
+      </step>
+
+      <step number="4" phase="content_insertion">
+        <title>Inserir Estrutura do Documento</title>
+        <code>
+          <![CDATA[
+<use_mcp_tool>
+<server_name>word-document-server</server_name>
+<tool_name>add_heading</tool_name>
+<arguments>
+{
+  "filename": "apps/react-dashboard/docs/Analise_Tecnica_GlobalCoffee.docx",
+  "text": "ANÁLISE TÉCNICA - SISTEMA GLOBALCOFFEE",
+  "level": 1
+}
+</arguments>
+</use_mcp_tool>
+
+<use_mcp_tool>
+<server_name>word-document-server</server_name>
+<tool_name>add_paragraph</tool_name>
+<arguments>
+{
+  "filename": "apps/react-dashboard/docs/Analise_Tecnica_GlobalCoffee.docx",
+  "text": "Este documento apresenta a análise técnica completa do sistema GlobalCoffee Dashboard, incluindo arquitetura, funcionalidades implementadas e recomendações para evolução.",
+  "style": "Normal"
+}
+</arguments>
+</use_mcp_tool>
+
+<use_mcp_tool>
+<server_name>word-document-server</server_name>
+<tool_name>add_heading</tool_name>
+<arguments>
+{
+  "filename": "apps/react-dashboard/docs/Analise_Tecnica_GlobalCoffee.docx",
+  "text": "1. INTRODUÇÃO",
+  "level": 2
+}
+</arguments>
+</use_mcp_tool>
+          ]]>
+        </code>
+      </step>
+
+      <step number="5" phase="style_creation">
+        <title>Criar Estilos Customizados</title>
+        <code>
+          <![CDATA[
+<use_mcp_tool>
+<server_name>word-document-server</server_name>
+<tool_name>create_custom_style</tool_name>
+<arguments>
+{
+  "filename": "apps/react-dashboard/docs/Analise_Tecnica_GlobalCoffee.docx",
+  "style_name": "Titulo Principal ABNT",
+  "font_name": "Eurostyle BQ",
+  "font_size": 16,
+  "color": "000000",
+  "bold": true
+}
+</arguments>
+</use_mcp_tool>
+
+<use_mcp_tool>
+<server_name>word-document-server</server_name>
+<tool_name>create_custom_style</tool_name>
+<arguments>
+{
+  "filename": "apps/react-dashboard/docs/Analise_Tecnica_GlobalCoffee.docx",
+  "style_name": "Subtitulo ABNT",
+  "font_name": "Eurostyle BQ",
+  "font_size": 14,
+  "color": "000000",
+  "bold": true
+}
+</arguments>
+</use_mcp_tool>
+
+<use_mcp_tool>
+<server_name>word-document-server</server_name>
+<tool_name>create_custom_style</tool_name>
+<arguments>
+{
+  "filename": "apps/react-dashboard/docs/Analise_Tecnica_GlobalCoffee.docx",
+  "style_name": "Corpo Texto ABNT",
+  "font_name": "Caecilia LT Std",
+  "font_size": 12,
+  "color": "000000",
+  "bold": false
+}
+</arguments>
+</use_mcp_tool>
+          ]]>
+        </code>
+      </step>
+
+      <step number="6" phase="formatting_application">
+        <title>Aplicar Formatação aos Parágrafos</title>
+        <substeps>
+          <substep>
+            <title>Obter tamanho do título principal</title>
+            <code>
+              <![CDATA[
+<use_mcp_tool>
+<server_name>word-document-server</server_name>
+<tool_name>get_paragraph_text_from_document</tool_name>
+<arguments>
+{
+  "filename": "apps/react-dashboard/docs/Analise_Tecnica_GlobalCoffee.docx",
+  "paragraph_index": 0
+}
+</arguments>
+</use_mcp_tool>
+              ]]>
+            </code>
+            <note>Resultado: "ANÁLISE TÉCNICA - SISTEMA GLOBALCOFFEE" (44 caracteres)</note>
+          </substep>
+          
+          <substep>
+            <title>Formatar título principal</title>
+            <code>
+              <![CDATA[
+<use_mcp_tool>
+<server_name>word-document-server</server_name>
+<tool_name>format_text</tool_name>
+<arguments>
+{
+  "filename": "apps/react-dashboard/docs/Analise_Tecnica_GlobalCoffee.docx",
+  "paragraph_index": 0,
+  "start_pos": 0,
+  "end_pos": 44,
+  "font_name": "Eurostyle BQ",
+  "font_size": 16,
+  "color": "000000",
+  "bold": true
+}
+</arguments>
+</use_mcp_tool>
+              ]]>
+            </code>
+          </substep>
+
+          <substep>
+            <title>Repetir para outros parágrafos</title>
+            <note>Seguir mesmo padrão: get_paragraph_text → format_text</note>
+          </substep>
+        </substeps>
+      </step>
+
+      <step number="7" phase="validation_backup">
+        <title>Validar e Criar Backup</title>
+        <code>
+          <![CDATA[
+<use_mcp_tool>
+<server_name>word-document-server</server_name>
+<tool_name>get_document_outline</tool_name>
+<arguments>
+{
+  "filename": "apps/react-dashboard/docs/Analise_Tecnica_GlobalCoffee.docx"
+}
+</arguments>
+</use_mcp_tool>
+
+<use_mcp_tool>
+<server_name>word-document-server</server_name>
+<tool_name>copy_document</tool_name>
+<arguments>
+{
+  "source_filename": "apps/react-dashboard/docs/Analise_Tecnica_GlobalCoffee.docx",
+  "destination_filename": "apps/react-dashboard/docs/Analise_Tecnica_GlobalCoffee_backup.docx"
+}
+</arguments>
+</use_mcp_tool>
+          ]]>
+        </code>
+      </step>
+
+      <step number="8" phase="context_storage">
+        <title>Armazenar Resultado no Memory MCP</title>
+        <code>
+          <![CDATA[
+<use_mcp_tool>
+<server_name>memory</server_name>
+<tool_name>create_entities</tool_name>
+<arguments>
+{
+  "entities": [
+    {
+      "type": "document",
+      "attributes": {
+        "filename": "apps/react-dashboard/docs/Analise_Tecnica_GlobalCoffee.docx",
+        "document_type": "relatorio_tecnico",
+        "project": "GlobalCoffee",
+        "creation_date": "2024-12-08",
+        "status": "completed",
+        "formatting_style": "ABNT",
+        "tools_used": ["word-document-server", "memory"]
+      }
+    },
+    {
+      "type": "style_template",
+      "attributes": {
+        "template_name": "ABNT_Tecnico",
+        "title_font": "Eurostyle BQ",
+        "body_font": "Caecilia LT Std",
+        "application": "documentos_tecnicos"
+      }
+    }
+  ]
+}
+</arguments>
+</use_mcp_tool>
+
+<use_mcp_tool>
+<server_name>memory</server_name>
+<tool_name>add_observations</tool_name>
+<arguments>
+{
+  "observations": [
+    {
+      "content": "Documento técnico criado com sucesso usando template ABNT. Formatação aplicada a 3 níveis hierárquicos com estilos customizados.",
+      "category": "process_quality",
+      "importance": "high"
+    },
+    {
+      "content": "Template ABNT reutilizável criado para documentos técnicos do projeto GlobalCoffee",
+      "category": "technical_details",
+      "importance": "medium"
+    }
+  ]
+}
+</arguments>
+</use_mcp_tool>
+          ]]>
+        </code>
+      </step>
+    </complete_workflow>
+
+    <result_summary>
+      <files_created>
+        <file>apps/react-dashboard/docs/Analise_Tecnica_GlobalCoffee.docx</file>
+        <file>apps/react-dashboard/docs/Analise_Tecnica_GlobalCoffee_backup.docx</file>
+      </files_created>
+      <styles_applied>
+        <style>Titulo Principal ABNT (Eurostyle BQ, 16pt, bold)</style>
+        <style>Subtitulo ABNT (Eurostyle BQ, 14pt, bold)</style>
+        <style>Corpo Texto ABNT (Caecilia LT Std, 12pt, normal)</style>
+      </styles_applied>
+      <memory_entities>
+        <entity>document: Analise_Tecnica_GlobalCoffee</entity>
+        <entity>style_template: ABNT_Tecnico</entity>
+      </memory_entities>
+    </result_summary>
+  </example>
+
+  <example name="conversao_markdown_simples" complexity="basic">
+    <scenario>
+      <description>Converter arquivo markdown simples para DOCX</description>
+      <input>README.md com formatação básica</input>
+      <output>Documento Word com estrutura preservada</output>
+    </scenario>
+
+    <quick_workflow>
+      <step>1. search_nodes("markdown to docx conversion")</step>
+      <step>2. create_document("documento_convertido.docx")</step>
+      <step>3. add_heading/add_paragraph para cada seção</step>
+      <step>4. create_custom_style para formatação básica</step>
+      <step>5. get_paragraph_text + format_text para cada elemento</step>
+      <step>6. copy_document para backup</step>
+      <step>7. create_entities + add_observations no memory</step>
+    </quick_workflow>
+  </example>
+
+  <example name="error_recovery_exemplo" complexity="advanced">
+    <scenario>
+      <description>Cenário de erro e recuperação durante formatação</description>
+      <error_trigger>"Invalid text positions" ao tentar formatar parágrafo</error_trigger>
+      <recovery_strategy>Detecção automática de tamanho e correção</recovery_strategy>
+    </scenario>
+
+    <error_recovery_workflow>
+      <initial_error>
+        <error_message>Invalid text positions</error_message>
+        <failed_operation>format_text com end_pos=100</failed_operation>
+      </initial_error>
+
+      <recovery_steps>
+        <step number="1">
+          <title>Detectar Erro</title>
+          <detection>Mensagem de erro retornada pelo MCP</detection>
+        </step>
+
+        <step number="2">
+          <title>Obter Tamanho Real</title>
+          <code>
+            <![CDATA[
+<use_mcp_tool>
+<server_name>word-document-server</server_name>
+<tool_name>get_paragraph_text_from_document</tool_name>
+<arguments>
+{
+  "filename": "documento_problema.docx",
+  "paragraph_index": 2
+}
+</arguments>
+</use_mcp_tool>
+            ]]>
+          </code>
+          <result>Texto retornado: "Este parágrafo tem apenas 45 caracteres." (45 chars)</result>
+        </step>
+
+        <step number="3">
+          <title>Retry com Tamanho Correto</title>
+          <code>
+            <![CDATA[
+<use_mcp_tool>
+<server_name>word-document-server</server_name>
+<tool_name>format_text</tool_name>
+<arguments>
+{
+  "filename": "documento_problema.docx",
+  "paragraph_index": 2,
+  "start_pos": 0,
+  "end_pos": 45,
+  "font_name": "Arial",
+  "bold": true
+}
+</arguments>
+</use_mcp_tool>
+            ]]>
+          </code>
+          <success>Formatação aplicada com sucesso</success>
+        </step>
+
+        <step number="4">
+          <title>Documentar Solução</title>
+          <code>
+            <![CDATA[
+<use_mcp_tool>
+<server_name>memory</server_name>
+<tool_name>add_observations</tool_name>
+<arguments>
+{
+  "observations": [
+    {
+      "content": "Erro 'Invalid text positions' resolvido obtendo tamanho real do parágrafo (45 chars vs 100 assumido)",
+      "category": "error_recovery",
+      "importance": "medium"
+    }
+  ]
+}
+</arguments>
+</use_mcp_tool>
+            ]]>
+          </code>
+        </step>
+      </recovery_steps>
+    </error_recovery_workflow>
+  </example>
+
+  <example name="template_reutilizacao" complexity="intermediate">
+    <scenario>
+      <description>Reutilizar template existente de documento anterior</description>
+      <context>Usuário quer criar documento similar ao anterior</context>
+    </scenario>
+
+    <template_reuse_workflow>
+      <step number="1">
+        <title>Buscar Templates Existentes</title>
+        <code>
+          <![CDATA[
+<use_mcp_tool>
+<server_name>memory</server_name>
+<tool_name>search_nodes</tool_name>
+<arguments>
+{
+  "query": "style_template ABNT relatório GlobalCoffee"
+}
+</arguments>
+</use_mcp_tool>
+          ]]>
+        </code>
+        <expected_result>IDs de templates ABNT utilizados anteriormente</expected_result>
+      </step>
+
+      <step number="2">
+        <title>Recuperar Detalhes do Template</title>
+        <code>
+          <![CDATA[
+<use_mcp_tool>
+<server_name>memory</server_name>
+<tool_name>open_nodes</tool_name>
+<arguments>
+{
+  "node_ids": ["template_id_encontrado"]
+}
+</arguments>
+</use_mcp_tool>
+          ]]>
+        </code>
+        <result>Detalhes do template: fontes, tamanhos, estilos</result>
+      </step>
+
+      <step number="3">
+        <title>Aplicar Template Recuperado</title>
+        <note>Usar informações do template para criar estilos idênticos</note>
+        <benefit>Consistência visual entre documentos do projeto</benefit>
+      </step>
+    </template_reuse_workflow>
+  </example>
+
+  <common_patterns>
+    <pattern name="always_start_with_memory">
+      <description>Todo fluxo deve começar com recuperação de contexto</description>
+      <code_template>
+        <![CDATA[
+<use_mcp_tool>
+<server_name>memory</server_name>
+<tool_name>search_nodes</tool_name>
+<arguments>
+{
+  "query": "palavra-chave relevante do contexto"
+}
+</arguments>
+</use_mcp_tool>
+        ]]>
+      </code_template>
+    </pattern>
+
+    <pattern name="always_verify_paragraph_size">
+      <description>Sempre verificar tamanho antes de formatar</description>
+      <code_template>
+        <![CDATA[
+<use_mcp_tool>
+<server_name>word-document-server</server_name>
+<tool_name>get_paragraph_text_from_document</tool_name>
+<arguments>
+{
+  "filename": "documento.docx",
+  "paragraph_index": N
+}
+</arguments>
+</use_mcp_tool>
+        ]]>
+      </code_template>
+    </pattern>
+
+    <pattern name="always_end_with_memory_storage">
+      <description>Todo fluxo deve terminar salvando contexto</description>
+      <code_template>
+        <![CDATA[
+<use_mcp_tool>
+<server_name>memory</server_name>
+<tool_name>create_entities</tool_name>
+<arguments>
+{
+  "entities": [
+    {
+      "type": "document",
+      "attributes": { ... }
+    }
+  ]
+}
+</arguments>
+</use_mcp_tool>
+        ]]>
+      </code_template>
+    </pattern>
+  </common_patterns>
+
+  <troubleshooting_examples>
+    <issue name="document_not_found">
+      <scenario>Documento não encontrado durante operação</scenario>
+      <diagnostic_steps>
+        <step>Verificar caminho do arquivo</step>
+        <step>Confirmar se create_document foi executado</step>
+        <step>Verificar permissões de escrita</step>
+      </diagnostic_steps>
+    </issue>
+
+    <issue name="style_not_applied">
+      <scenario>Formatação não aparece no documento</scenario>
+      <diagnostic_steps>
+        <step>Verificar se create_custom_style foi executado</step>
+        <step>Confirmar parâmetros do estilo</step>
+        <step>Verificar se format_text usou estilo correto</step>
+      </diagnostic_steps>
+    </issue>
+
+    <issue name="memory_context_missing">
+      <scenario>Contexto não encontrado no memory MCP</scenario>
+      <fallback_strategy>
+        <step>Prosseguir sem contexto histórico</step>
+        <step>Criar novo contexto para futura referência</step>
+        <step>Documentar limitação para o usuário</step>
+      </fallback_strategy>
+    </issue>
+  </troubleshooting_examples>
+</word_editor_examples>

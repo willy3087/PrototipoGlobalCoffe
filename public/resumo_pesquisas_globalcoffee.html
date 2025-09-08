@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resumo Pesquisas GlobalCoffee - Gráficos</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+    h1, h2 {
+      color: #4b5320;
+    }
+    .chart-container {
+      width: 600px;
+      margin-bottom: 50px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    ul {
+      max-width: 600px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      margin-bottom: 50px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Resumo das Pesquisas - Projeto GlobalCoffee</h1>
+
+  <section class="chart-container">
+    <h2>1. Mercado Global de Café Verde (USD bilhões)</h2>
+    <canvas id="marketSizeChart"></canvas>
+  </section>
+
+  <section class="chart-container">
+    <h2>2. Custos das APIs (USD/mês)</h2>
+    <canvas id="apiCostsChart"></canvas>
+  </section>
+
+  <section class="chart-container">
+    <h2>3. Scores por Persona (UI/UX)</h2>
+    <canvas id="personaScoresChart"></canvas>
+  </section>
+
+  <section class="chart-container">
+    <h2>4. KPIs por Categoria</h2>
+    <canvas id="kpisByCategoryChart"></canvas>
+  </section>
+
+  <section>
+    <h2>5. Métricas de Sucesso Alcançadas</h2>
+    <ul>
+      <li>Pesquisas Concluídas: 12 principais</li>
+      <li>APIs Validadas: 28 fontes</li>
+      <li>Personas Definidas: 6 perfis</li>
+      <li>KPIs Identificados: 24 indicadores</li>
+      <li>Market Size: USD 39,82 bilhões</li>
+      <li>MVP Aprovação: 92% usuários</li>
+      <li>ROI Estimado: 300% primeiro ano</li>
+    </ul>
+  </section>
+
+  <script>
+    // 1. Mercado Global de Café Verde
+    const ctxMarket = document.getElementById('marketSizeChart').getContext('2d');
+    const marketSizeChart = new Chart(ctxMarket, {
+      type: 'bar',
+      data: {
+        labels: ['2025', '2029'],
+        datasets: [{
+          label: 'Market Size (USD bilhões)',
+          data: [39.82, 47.75],
+          backgroundColor: ['#6f4e37', '#a67b5b']
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { stepSize: 5 }
+          }
+        },
+        plugins: {
+          title: {
+            display: true,
+            text: 'Market Size e Projeção'
+          }
+        }
+      }
+    });
+
+    // 2. Custos das APIs
+    const ctxApiCosts = document.getElementById('apiCostsChart').getContext('2d');
+    const apiCostsChart = new Chart(ctxApiCosts, {
+      type: 'pie',
+      data: {
+        labels: [
+          'Commodities-API ($49.99)',
+          'Zyla Labs ($24.99)',
+          'OpenWeatherMap ($40)',
+          'Alpha Vantage (Gratuito limitado)',
+          'Yahoo Finance (Gratuito com limitações)'
+        ],
+        datasets: [{
+          label: 'Custos APIs',
+          data: [49.99, 24.99, 40, 0, 0],
+          backgroundColor: [
+            '#8b4513',
+            '#d2691e',
+            '#deb887',
+            '#c0c0c0',
+            '#a9a9a9'
+          ]
+        }]
+      },
+      options: {
+        plugins: {
+          title: {
+            display: true,
+            text: 'Custos Mensais das APIs'
+          }
+        }
+      }
+    });
+
+    // 3. Scores por Persona
+    const ctxPersonaScores = document.getElementById('personaScoresChart').getContext('2d');
+    const personaScoresChart = new Chart(ctxPersonaScores, {
+      type: 'bar',
+      data: {
+        labels: ['José Silva', 'Roberto Santos', 'Cooperativas'],
+        datasets: [{
+          label: 'Score UI/UX (0-100)',
+          data: [15, 35, 20],
+          backgroundColor: ['#556b2f', '#6b8e23', '#8fbc8f']
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            ticks: { stepSize: 10 }
+          }
+        },
+        plugins: {
+          title: {
+            display: true,
+            text: 'Scores UI/UX por Persona'
+          }
+        }
+      }
+    });
+
+    // 4. KPIs por Categoria
+    const ctxKpisByCategory = document.getElementById('kpisByCategoryChart').getContext('2d');
+    const kpisByCategoryChart = new Chart(ctxKpisByCategory, {
+      type: 'horizontalBar',
+      data: {
+        labels: [
+          'Operacionais',
+          'Gestão Riscos',
+          'Econômicos',
+          'Sustentabilidade',
+          'Comunicação',
+          'Qualidade Dados'
+        ],
+        datasets: [{
+          label: 'Número de KPIs',
+          data: [4, 4, 4, 4, 4, 4],
+          backgroundColor: [
+            '#6b4226',
+            '#a0522d',
+            '#cd853f',
+            '#deb887',
+            '#f4a460',
+            '#d2b48c'
+          ]
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        scales: {
+          x: {
+            beginAtZero: true,
+            ticks: { stepSize: 1 }
+          }
+        },
+        plugins: {
+          title: {
+            display: true,
+            text: 'KPIs por Categoria'
+          },
+          legend: {
+            display: false
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
