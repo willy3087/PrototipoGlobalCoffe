@@ -18,7 +18,7 @@ interface DocxViewerProps {
   filePath?: string;
 }
 
-export const DocxViewer: React.FC<DocxViewerProps> = ({ content, fileName, filePath }) => {
+export const DocxViewer: React.FC<DocxViewerProps> = ({ fileName, filePath }) => {
   const [pdfError, setPdfError] = useState(false);
 
   // Construir URLs para download
