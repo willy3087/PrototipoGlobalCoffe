@@ -17,7 +17,7 @@ const meta: Meta<typeof Layout> = {
     }
   },
   decorators: [
-    (Story: StoryFn) => (
+    (Story: Story) => (
       <BrowserRouter>
         <ChakraProvider theme={theme}>
           <ThemeProvider>

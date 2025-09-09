@@ -13,6 +13,7 @@ import {
   ChakraProvider
 } from '@chakra-ui/react';
 import { ThemeProvider } from '../contexts/ThemeContext';
+import { StoryFn } from '@storybook/react-vite';
 
 const meta: Meta = {
   title: 'Design System/Tokens',

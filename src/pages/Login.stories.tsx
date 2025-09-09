@@ -17,7 +17,7 @@ const meta: Meta<typeof Login> = {
     }
   },
   decorators: [
-    (Story: StoryFn) => (
+    (Story: Story) => (
       <ChakraProvider>
         <BrowserRouter>
           <AuthProvider>

@@ -15,7 +15,7 @@ const meta: Meta<typeof NewsSection> = {
     }
   },
   decorators: [
-    (Story: StoryFn) => (
+    (Story: Story) => (
       <ChakraProvider theme={theme}>
         <Story />
       </ChakraProvider>

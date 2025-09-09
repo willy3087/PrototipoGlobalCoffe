@@ -15,7 +15,7 @@ const meta: Meta<typeof StatsBar> = {
     }
   },
   decorators: [
-    (Story: StoryFn) => (
+    (Story: Story) => (
       <ChakraProvider>
         <Story />
       </ChakraProvider>

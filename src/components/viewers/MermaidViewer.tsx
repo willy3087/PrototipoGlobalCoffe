@@ -18,18 +18,20 @@ export const MermaidViewer: React.FC<MermaidViewerProps> = ({ content, fileName 
         setIsLoading(true);
         setError('');
 
-        // Verificar se o Mermaid está disponível globalmente
-        if (typeof window !== 'undefined' && (window as any).mermaid) {
-          const mermaid = (window as any).mermaid;
+        if (diagramRef.current) {
+          // Limpar o conteúdo anterior
+          diagramRef.current.innerHTML = '';
           
-          if (diagramRef.current) {
-            // Limpar o conteúdo anterior
-            diagramRef.current.innerHTML = '';
+          try {
+            // Tentar importação dinâmica do Mermaid
+            const mermaidModule = await import('mermaid');
+            const mermaid = mermaidModule.default;
             
             // Configurar Mermaid
             mermaid.initialize({
-              startOnLoad: true,
+              startOnLoad: false,
               theme: 'default',
+              securityLevel: 'loose',
               flowchart: {
                 useMaxWidth: true,
                 htmlLabels: true
@@ -40,32 +42,32 @@ export const MermaidViewer: React.FC<MermaidViewerProps> = ({ content, fileName 
             const graphDefinition = content.trim();
             const id = `mermaid-${Date.now()}`;
             
-            try {
-              const { svg } = await mermaid.render(id, graphDefinition);
-              if (diagramRef.current) {
-                diagramRef.current.innerHTML = svg;
-              }
-            } catch (renderError) {
-              console.error('Erro ao renderizar Mermaid:', renderError);
-              setError('Erro ao renderizar o diagrama Mermaid. Verifique a sintaxe.');
+            const { svg } = await mermaid.render(id, graphDefinition);
+            if (diagramRef.current) {
+              diagramRef.current.innerHTML = svg;
             }
-          }
-        } else {
-          // Fallback: mostrar o código fonte formatado
-          if (diagramRef.current) {
-            diagramRef.current.innerHTML = `
-              <div style="background: #FFF7ED; border: 1px solid #FDBA74; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
-                <div style="color: #C2410C;">
-                  <strong>Aviso:</strong> Biblioteca Mermaid não encontrada. Mostrando código fonte.
+          } catch (mermaidError) {
+            console.error('Erro ao usar Mermaid:', mermaidError);
+            
+            // Fallback: mostrar código formatado com aviso
+            if (diagramRef.current) {
+              diagramRef.current.innerHTML = `
+                <div style="background: #FFF7ED; border: 1px solid #FDBA74; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+                  <div style="color: #C2410C; font-weight: bold;">
+                    ⚠️ Mermaid temporariamente indisponível
+                  </div>
+                  <div style="color: #92400E; font-size: 14px; margin-top: 8px;">
+                    O diagrama será exibido como código fonte. Recarregue a página para tentar novamente.
+                  </div>
                 </div>
-              </div>
-              <pre style="background: #F7FAFC; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 14px; font-family: monospace; white-space: pre-wrap;">${content}</pre>
-            `;
+                <pre style="background: #F7FAFC; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 14px; font-family: 'Monaco', 'Menlo', monospace; white-space: pre-wrap; border: 1px solid #E2E8F0;">${content}</pre>
+              `;
+            }
           }
         }
       } catch (err) {
         console.error('Erro geral no MermaidViewer:', err);
-        setError('Erro ao carregar o visualizador Mermaid');
+        setError('Erro ao carregar o visualizador');
       } finally {
         setIsLoading(false);
       }

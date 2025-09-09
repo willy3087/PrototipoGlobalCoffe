@@ -1,5 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Text, Heading, Spinner, Alert, AlertIcon, UnorderedList, ListItem } from '@chakra-ui/react';
+import { 
+  Box, 
+  Text, 
+  Heading, 
+  Spinner, 
+  Alert, 
+  AlertIcon, 
+  Button, 
+  VStack, 
+  HStack,
+  Badge,
+  useToast,
+  Card,
+  CardBody,
+  Divider
+} from '@chakra-ui/react';
 import { BaseViewer } from '../common/BaseViewer';
 
 interface DocxViewerProps {
@@ -9,142 +24,229 @@ interface DocxViewerProps {
 }
 
 export const DocxViewer: React.FC<DocxViewerProps> = ({ content, fileName, filePath }) => {
-  const [extractedContent, setExtractedContent] = useState<string>('');
   const [isLoading, setIsLoading] = useState(true);
+  const [extractedText, setExtractedText] = useState<string>('');
   const [error, setError] = useState<string>('');
+  const toast = useToast();
 
-  // Função para detectar se o conteúdo é binário
-  const isBinaryContent = (text: string): boolean => {
+  // Função para detectar se o conteúdo é texto válido
+  const isValidText = (text: string): boolean => {
     if (!text || text.length === 0) return false;
-    // Procura por caracteres de controle comuns em arquivos binários
-    const binaryPattern = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/;
-    // Se mais de 30% dos primeiros 1000 caracteres forem não-ASCII, provavelmente é binário
-    const sample = text.substring(0, 1000);
-    let nonAsciiCount = 0;
-    for (let i = 0; i < sample.length; i++) {
-      if (sample.charCodeAt(i) > 127 || binaryPattern.test(sample[i])) {
-        nonAsciiCount++;
+    
+    // Verifica se contém caracteres legíveis
+    const readablePattern = /[a-zA-Z0-9À-ÿ\s\p{P}]/u;
+    const readableChars = text.match(readablePattern);
+    
+    return readableChars !== null && readableChars.length > text.length * 0.1;
+  };
+
+  // Função para tentar extrair texto do conteúdo
+  const extractTextContent = async () => {
+    try {
+      setIsLoading(true);
+      setError('');
+
+      // Primeiro, verifica se o conteúdo já é texto válido
+      if (content && isValidText(content)) {
+        setExtractedText(content);
+        setIsLoading(false);
+        return;
       }
+
+      // Se não há conteúdo válido, mostra opções alternativas
+      setError('Este arquivo DOCX precisa ser processado para visualização.');
+      setIsLoading(false);
+
+    } catch (err) {
+      console.error('Erro ao processar arquivo DOCX:', err);
+      setError('Erro ao processar o arquivo DOCX');
+      setIsLoading(false);
     }
-    return (nonAsciiCount / sample.length) > 0.3;
   };
 
   useEffect(() => {
-    const extractDocxContent = async () => {
-      try {
-        setIsLoading(true);
-        setError('');
-
-        // Se temos conteúdo e é texto válido (não binário), usá-lo
-        if (content && content.trim() && !isBinaryContent(content)) {
-          setExtractedContent(content);
-          setIsLoading(false);
-          return;
-        }
-
-        // Se o conteúdo é binário ou não existe, mostrar interface informativa
-        if (!content || content.trim() === '' || isBinaryContent(content)) {
-          setError('Arquivo DOCX detectado - visualização direta não disponível');
-        } else {
-          setError('Conteúdo do arquivo DOCX não disponível ou corrompido.');
-        }
-      } catch (err) {
-        console.error('Erro no DocxViewer:', err);
-        setError('Erro ao processar o arquivo DOCX');
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    extractDocxContent();
+    extractTextContent();
   }, [content, filePath]);
 
-  const formatTextContent = (text: string) => {
-    // Formatação básica do texto extraído
+  const handleDownload = () => {
+    if (filePath) {
+      // Constrói URL para download
+      const baseUrl = window.location.origin;
+      const cleanPath = filePath.startsWith('/') ? filePath : `/${filePath}`;
+      const downloadUrl = `${baseUrl}${cleanPath}`;
+      window.open(downloadUrl, '_blank');
+    } else {
+      toast({
+        title: "Erro",
+        description: "Caminho do arquivo não disponível",
+        status: "error",
+        duration: 3000,
+      });
+    }
+  };
+
+  const handleMcpExtraction = () => {
+    toast({
+      title: "MCP Extraction",
+      description: "Use o MCP Office-PowerPoint-MCP-Server para extrair o texto: get_document_text(filename)",
+      status: "info",
+      duration: 5000,
+      isClosable: true
+    });
+  };
+
+  // Função para formatar texto extraído
+  const formatExtractedText = (text: string) => {
     const paragraphs = text.split('\n\n').filter(p => p.trim());
     
-    return paragraphs.map((paragraph, index) => (
-      <Text key={index} mb={4} color="gray.700" lineHeight="relaxed">
-        {paragraph.split('\n').map((line, lineIndex) => (
-          <span key={lineIndex}>
-            {line}
-            {lineIndex < paragraph.split('\n').length - 1 && <br />}
-          </span>
-        ))}
-      </Text>
-    ));
+    return paragraphs.map((paragraph, index) => {
+      // Detecta se é um título (linha única, maiúscula ou com poucos caracteres)
+      const isTitle = paragraph.length < 100 && 
+                     (paragraph === paragraph.toUpperCase() || 
+                      paragraph.split('\n').length === 1);
+      
+      if (isTitle) {
+        return (
+          <Heading 
+            key={index} 
+            as="h3" 
+            size="md" 
+            color="blue.600" 
+            mb={3} 
+            mt={index > 0 ? 6 : 0}
+          >
+            {paragraph.trim()}
+          </Heading>
+        );
+      }
+      
+      return (
+        <Text key={index} mb={4} color="gray.700" lineHeight="1.7" textAlign="justify">
+          {paragraph.split('\n').map((line, lineIndex) => (
+            <span key={lineIndex}>
+              {line}
+              {lineIndex < paragraph.split('\n').length - 1 && <br />}
+            </span>
+          ))}
+        </Text>
+      );
+    });
   };
 
   return (
     <BaseViewer>
       <Box maxW="4xl" mx="auto">
+        {/* Cabeçalho do arquivo */}
         {fileName && (
-          <Box mb={6} pb={4} borderBottom="1px solid" borderColor="gray.200">
-            <Heading as="h1" size="xl" color="gray.900">{fileName}</Heading>
-            <Text fontSize="sm" color="gray.500" mt={1}>Documento Microsoft Word (.docx)</Text>
-          </Box>
-        )}
-
-        {isLoading && (
-          <Box textAlign="center" py={8}>
-            <Spinner size="lg" color="blue.500" />
-            <Text ml={2} color="gray.600" mt={2}>Processando documento...</Text>
-          </Box>
-        )}
-
-        {error && (
-          <Box>
-            <Alert status="info" mb={6}>
-              <AlertIcon />
+          <Box mb={6} pb={4} borderBottom="2px solid" borderColor="blue.100">
+            <HStack justify="space-between" align="center">
               <Box>
-                <Text fontWeight="semibold" mb={2}>Visualização DOCX não disponível</Text>
-                <Text fontSize="sm" mb={4}>
-                  Arquivos Microsoft Word (.docx) contêm formatação complexa que requer ferramentas
-                  especializadas para extração e visualização do texto.
-                </Text>
-                <Box fontSize="sm">
-                  <Text fontWeight="semibold" mb={2}>Opções disponíveis:</Text>
-                  <UnorderedList ml={4}>
-                    <ListItem>
-                      <strong>Download:</strong> Baixar o arquivo para abrir no Microsoft Word ou aplicativo compatível
-                    </ListItem>
-                    <ListItem>
-                      <strong>MCP Extraction:</strong> Use o MCP word-document-server para extrair texto automaticamente
-                    </ListItem>
-                    <ListItem>
-                      <strong>Conversão:</strong> Converter para .pdf ou .md para visualização no navegador
-                    </ListItem>
-                  </UnorderedList>
-                </Box>
+                <Heading as="h1" size="xl" color="gray.900" mb={1}>
+                  {fileName}
+                </Heading>
+                <HStack>
+                  <Badge colorScheme="blue" variant="subtle">Documento Word</Badge>
+                  <Badge colorScheme="green" variant="outline">.docx</Badge>
+                </HStack>
               </Box>
-            </Alert>
-            
-            {/* Informações técnicas para desenvolvedores */}
-            <Alert status="warning" size="sm">
+              
+              <Button 
+                colorScheme="blue" 
+                variant="solid" 
+                onClick={handleDownload}
+                size="sm"
+              >
+                📥 Download
+              </Button>
+            </HStack>
+          </Box>
+        )}
+
+        {/* Loading State */}
+        {isLoading && (
+          <Box textAlign="center" py={12}>
+            <Spinner size="lg" color="blue.500" thickness="4px" />
+            <Text color="gray.600" mt={4} fontSize="lg">
+              Processando documento...
+            </Text>
+          </Box>
+        )}
+
+        {/* Conteúdo Extraído */}
+        {extractedText && !error && (
+          <Card variant="outline" bg="white">
+            <CardBody p={8}>
+              <Box className="docx-content">
+                {formatExtractedText(extractedText)}
+              </Box>
+            </CardBody>
+          </Card>
+        )}
+
+        {/* Erro ou Instruções */}
+        {error && (
+          <VStack spacing={4} align="stretch">
+            <Alert status="info" borderRadius="lg">
               <AlertIcon />
-              <Box fontSize="xs">
-                <Text fontWeight="semibold">Para desenvolvedores:</Text>
-                <Text>
-                  Use o MCP: <code style={{ background: 'rgba(0,0,0,0.1)', padding: '1px 3px', borderRadius: '2px' }}>
-                    get_document_text(filename)
-                  </code> para extrair o conteúdo
+              <Box flex="1">
+                <Text fontWeight="semibold" mb={2}>
+                  Visualização de Documento DOCX
+                </Text>
+                <Text fontSize="sm">
+                  Este arquivo Microsoft Word contém formatação complexa que requer processamento especializado.
                 </Text>
               </Box>
             </Alert>
-          </Box>
+
+            {/* Opções de Ação */}
+            <HStack spacing={4} justify="center">
+              <Button 
+                colorScheme="blue" 
+                onClick={handleDownload}
+                leftIcon={<span>📥</span>}
+              >
+                Baixar Arquivo
+              </Button>
+              
+              <Button 
+                colorScheme="green" 
+                variant="outline"
+                onClick={handleMcpExtraction}
+                leftIcon={<span>🔧</span>}
+              >
+                Extrair Texto (MCP)
+              </Button>
+            </HStack>
+
+            <Divider />
+
+            {/* Instruções para Desenvolvedores */}
+            <Card bg="gray.50" variant="outline">
+              <CardBody>
+                <Heading as="h4" size="sm" mb={3} color="gray.700">
+                  💻 Para Desenvolvedores
+                </Heading>
+                <VStack align="start" spacing={2} fontSize="sm" color="gray.600">
+                  <Text>
+                    • <strong>MCP Extraction:</strong> Use <code style={{background: 'rgba(0,0,0,0.1)', padding: '2px 4px', borderRadius: '2px'}}>get_document_text(filename)</code>
+                  </Text>
+                  <Text>
+                    • <strong>Conversão:</strong> Converta para PDF ou MD para visualização web
+                  </Text>
+                  <Text>
+                    • <strong>Processamento:</strong> Use bibliotecas como python-docx ou mammoth.js
+                  </Text>
+                </VStack>
+              </CardBody>
+            </Card>
+          </VStack>
         )}
 
-        {extractedContent && !error && (
-          <Box bg="white">
-            {formatTextContent(extractedContent)}
-          </Box>
-        )}
-
-        {/* Informações do arquivo */}
+        {/* Informações do Arquivo */}
         {filePath && (
-          <Box mt={8} pt={6} borderTop="1px solid" borderColor="gray.200">
+          <Box mt={8} pt={4} borderTop="1px solid" borderColor="gray.200">
             <Text fontSize="sm" color="gray.500">
-              <strong>Caminho:</strong> {filePath}
+              <strong>📁 Localização:</strong> {filePath}
             </Text>
           </Box>
         )}

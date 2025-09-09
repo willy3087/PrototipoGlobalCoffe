@@ -3,8 +3,10 @@ import { ChakraProvider, Box, Text, VStack, Button, Heading } from '@chakra-ui/r
 import BackgroundImageWithFallback from './BackgroundImageWithFallback';
 import theme from '../../styles/theme';
 import { ThemeProvider } from '../../contexts/ThemeContext';
+import React from 'react';
 
-type BackgroundImageWithFallbackProps = React.ComponentProps<typeof BackgroundImageWithFallback>;
+// Importa a interface diretamente do componente
+import { BackgroundImageWithFallbackProps } from './BackgroundImageWithFallback';
 
 const meta: Meta<typeof BackgroundImageWithFallback> = {
   title: 'Components/Common/BackgroundImageWithFallback',
@@ -18,7 +20,7 @@ const meta: Meta<typeof BackgroundImageWithFallback> = {
     }
   },
   decorators: [
-    (Story: StoryFn) => (
+    (Story: React.ComponentType) => (
       <ChakraProvider theme={theme}>
         <ThemeProvider>
           <Story />
@@ -74,7 +76,7 @@ export const ValidImage: Story = {
     w: '100%',
     h: '400px'
   },
-  render: (args: any) => (
+  render: (args: BackgroundImageWithFallbackProps) => (
     <BackgroundImageWithFallback {...args}>
       <SampleContent />
     </BackgroundImageWithFallback>
@@ -89,7 +91,7 @@ export const InvalidImage: Story = {
     w: '100%',
     h: '400px'
   },
-  render: (args: any) => (
+  render: (args: BackgroundImageWithFallbackProps) => (
     <BackgroundImageWithFallback {...args}>
       <SampleContent />
     </BackgroundImageWithFallback>
@@ -104,7 +106,7 @@ export const NoImage: Story = {
     w: '100%',
     h: '400px'
   },
-  render: (args: any) => (
+  render: (args: BackgroundImageWithFallbackProps) => (
     <BackgroundImageWithFallback {...args}>
       <SampleContent />
     </BackgroundImageWithFallback>
@@ -119,7 +121,7 @@ export const WithOverlay: Story = {
     w: '100%',
     h: '400px'
   },
-  render: (args: any) => (
+  render: (args: BackgroundImageWithFallbackProps) => (
     <BackgroundImageWithFallback {...args}>
       <SampleContent />
     </BackgroundImageWithFallback>
@@ -134,7 +136,7 @@ export const DarkOverlay: Story = {
     w: '100%',
     h: '500px'
   },
-  render: (args: any) => (
+  render: (args: BackgroundImageWithFallbackProps) => (
     <BackgroundImageWithFallback {...args}>
       <VStack spacing={6} p={12} color="white" textAlign="center" justify="center" h="100%">
         <Heading size="2xl">Destaque Principal</Heading>
@@ -158,7 +160,7 @@ export const ColorfulGradient: Story = {
     w: '100%',
     h: '400px'
   },
-  render: (args: any) => (
+  render: (args: BackgroundImageWithFallbackProps) => (
     <BackgroundImageWithFallback {...args}>
       <SampleContent />
     </BackgroundImageWithFallback>
@@ -174,7 +176,7 @@ export const SmallBox: Story = {
     borderRadius: '16px',
     overflow: 'hidden'
   },
-  render: (args: any) => (
+  render: (args: BackgroundImageWithFallbackProps) => (
     <BackgroundImageWithFallback {...args}>
       <Box p={4} color="white" textAlign="center" h="100%" display="flex" alignItems="center" justifyContent="center">
         <VStack spacing={2}>
@@ -194,7 +196,7 @@ export const CustomFallback: Story = {
     w: '100%',
     h: '300px'
   },
-  render: (args: any) => (
+  render: (args: BackgroundImageWithFallbackProps) => (
     <BackgroundImageWithFallback {...args}>
       <Box p={8} color="white" textAlign="center" h="100%" display="flex" alignItems="center" justifyContent="center">
         <VStack spacing={4}>

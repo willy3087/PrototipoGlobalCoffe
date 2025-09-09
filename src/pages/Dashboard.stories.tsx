@@ -17,7 +17,7 @@ const meta: Meta<typeof Dashboard> = {
     }
   },
   decorators: [
-    (Story: StoryFn) => (
+    (Story: Story) => (
       <ChakraProvider>
         <BrowserRouter>
           <AuthProvider>

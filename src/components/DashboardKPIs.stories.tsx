@@ -14,7 +14,7 @@ const meta: Meta<typeof DashboardKPIs> = {
     }
   },
   decorators: [
-    (Story: StoryFn) => (
+    (Story: Story) => (
       <ChakraProvider>
         <Story />
       </ChakraProvider>

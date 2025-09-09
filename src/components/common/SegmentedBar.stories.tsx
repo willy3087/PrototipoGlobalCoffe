@@ -15,7 +15,7 @@ const meta: Meta<typeof SegmentedBar> = {
     }
   },
   decorators: [
-    (Story: StoryFn) => (
+    (Story: Story) => (
       <ChakraProvider theme={theme}>
         <Box p={6} w="500px">
           <Story />

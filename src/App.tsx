@@ -17,7 +17,10 @@ import KPIsProdutor from './pages/KPIsProdutor';
 import ProducerData from './pages/ProducerData';
 import Settings from './pages/Settings';
 import DocumentSearch from './pages/DocumentSearch';
+        
 import DocumentViewer from './pages/DocumentViewer';
+import Documents from './pages/Documents';
+import Wireframes from './pages/Wireframes';
 
 const isLoggedIn = () => {
   return localStorage.getItem('isLoggedIn') === 'true';
@@ -172,10 +175,27 @@ const AppRoutes: React.FC = () => {
             </RequireAuth>
           }
         />
+        <Route
+          path="/documents"
+          element={
+            <RequireAuth>
+              <Documents />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/documents/:documentId"
+          element={
+            <RequireAuth>
+              <Documents />
+            </RequireAuth>
+          }
+        />
         <Route path="/login" element={<Login />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/404" element={<NotFound />} />
         <Route path="*" element={<Navigate to="/404" replace />} />
+        <Route path="/wire" element={<Wireframes />} />
       </Routes>
     </Layout>
   );

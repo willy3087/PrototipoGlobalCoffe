@@ -15,7 +15,7 @@ const meta: Meta<typeof HeroSection> = {
     }
   },
   decorators: [
-    (Story: StoryFn) => (
+    (Story: Story) => (
       <ChakraProvider>
         <ThemeProvider>
           <Story />

@@ -17,8 +17,10 @@ export default defineConfig({
     }
   },
   define: {
-    'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development')
+    'process.env.NODE_ENV': JSON.stringify('development'),
+    __DEV__: true
   },
+  mode: 'development',
   server: {
     port: 5173,
     open: true
@@ -40,6 +42,12 @@ export default defineConfig({
     }
   },
   optimizeDeps: {
-    include: ['mermaid', 'react-markdown']
+    include: [
+      'mermaid', 
+      'react-markdown',
+      'mermaid/dist/mermaid.esm.min.mjs'
+    ],
+    exclude: [],
+    force: true
   }
 });

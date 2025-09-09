@@ -16,7 +16,7 @@ import {
 } from '@chakra-ui/react';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { ThemeSelector, useThemeContext } from '../contexts/ThemeContext';
-import { FaUser, FaCog, FaSignOutAlt, FaChartLine } from 'react-icons/fa';
+import { FaUser, FaCog, FaSignOutAlt, FaChartLine, FaFileAlt } from 'react-icons/fa';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -110,17 +110,6 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           </Link>
           <Link
             as={RouterLink}
-            to="/documentos"
-            fontSize="sm"
-            fontWeight={location.pathname.startsWith("/documentos") ? "bold" : "normal"}
-            color={location.pathname.startsWith("/documentos") ? "primary.600" : "inherit"}
-            borderBottom={location.pathname.startsWith("/documentos") ? "2px solid #3182ce" : "none"}
-            _hover={{ textDecoration: 'underline' }}
-          >
-            Documentos
-          </Link>
-          <Link
-            as={RouterLink}
             to="/pricing"
             fontSize="sm"
             fontWeight={location.pathname.startsWith("/pricing") ? "bold" : "normal"}
@@ -172,6 +161,22 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 Meus KPIs
               </MenuItem>
               <MenuItem
+                icon={<Icon as={FaFileAlt} />}
+                color={currentTheme.colors.text.primary}
+                _hover={{ bg: currentTheme.colors.background.secondary }}
+                onClick={() => navigate('/wire')}
+              >
+                Wireframes
+              </MenuItem>
+              <MenuItem 
+                icon={<Icon as={FaFileAlt} />}
+                color={currentTheme.colors.text.primary}
+                _hover={{ bg: currentTheme.colors.background.secondary }}
+                onClick={() => navigate('/documents')}
+              >
+                Documentos
+              </MenuItem>
+              <MenuItem 
                 icon={<Icon as={FaCog} />}
                 color={currentTheme.colors.text.primary}
                 _hover={{ bg: currentTheme.colors.background.secondary }}

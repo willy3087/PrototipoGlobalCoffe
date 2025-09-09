@@ -17,7 +17,7 @@ const meta: Meta<typeof KPIsProdutor> = {
     }
   },
   decorators: [
-    (Story: StoryFn) => (
+    (Story: Story) => (
       <ChakraProvider>
         <BrowserRouter>
           <AuthProvider>

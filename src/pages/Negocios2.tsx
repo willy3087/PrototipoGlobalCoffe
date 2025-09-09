@@ -106,6 +106,7 @@ import {
   FaCheckCircle,
 } from 'react-icons/fa';
 import { BarChart2, FileText, Shield } from 'react-feather';
+import { Settings } from '@mui/icons-material';
 
 // Register ChartJS components
 ChartJS.register(
@@ -1426,7 +1427,10 @@ const Negocios2: React.FC = () => {
               {/* Personalização */}
               <Card borderRadius="16px" w="full" bg="purple.50" borderColor="purple.200" >
                 <CardHeader>
-                  <Heading size="md">⚙Personalização Avançada</Heading>
+                  <Heading size="md" display="flex" alignItems="center" gap={2}>
+                    <Icon as={Settings} />
+                    Personalização Avançada
+                  </Heading>
                 </CardHeader>
                 <CardBody>
                   <VStack spacing={4} align="stretch">

@@ -36,6 +36,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { useThemeContext } from '../contexts/ThemeContext';
 import { FaChartLine, FaDollarSign, FaCloudSunRain, FaUserFriends, FaGoogle, FaUniversity } from 'react-icons/fa';
+import { LocalCafe as CoffeeIcon } from '@mui/icons-material';
 
 const ProducerSignup: React.FC = () => {
   const navigate = useNavigate();
@@ -108,8 +109,9 @@ const ProducerSignup: React.FC = () => {
           <Container maxW="container.md">
             {/* Logo */}
             <HStack spacing={2} mb={8}>
+              <CoffeeIcon style={{ fontSize: 32, color: currentTheme.colors.primary }} />
               <Text fontSize="2xl" fontWeight="bold" color={currentTheme.colors.primary}>
-                ☕ GlobalCoffee
+                GlobalCoffee
               </Text>
             </HStack>
 

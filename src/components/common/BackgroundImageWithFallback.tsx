@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Box, BoxProps } from '@chakra-ui/react';
 import { useThemeContext } from '../../contexts/ThemeContext';
 
-interface BackgroundImageWithFallbackProps extends BoxProps {
+export interface BackgroundImageWithFallbackProps extends BoxProps {
   imageUrl?: string;
   fallbackColor?: string;
   overlayGradient?: string;

@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Dashboard KPIs",
+    "path": "/wire/dashboard_kpis.html",
+    "category": "Páginas Principais",
+    "description": "Visão geral dos principais indicadores"
+  },
+  {
+    "name": "Dashboard KPIs v0.2",
+    "path": "/wire/dashboard_kpis_v0.2.html",
+    "category": "Páginas Principais",
+    "description": "Versão atualizada do dashboard"
+  },
+  {
+    "name": "Funcionalidades",
+    "path": "/wire/features2.html",
+    "category": "Páginas Principais",
+    "description": "Lista de funcionalidades disponíveis"
+  },
+  {
+    "name": "Preços",
+    "path": "/wire/pricing.html",
+    "category": "Páginas Principais",
+    "description": "Planos e preços dos serviços"
+  },
+  {
+    "name": "Teste de API",
+    "path": "/wire/teste_api.html",
+    "category": "Páginas Principais",
+    "description": "Página de testes de integração"
+  },
+  {
+    "name": "Assinaturas",
+    "path": "/wire/Produtor/assinaturas_wire.html",
+    "category": "Módulo do Produtor",
+    "description": "Gerenciamento de assinaturas"
+  },
+  {
+    "name": "Cadastro",
+    "path": "/wire/Produtor/cadastro_wire.html",
+    "category": "Módulo do Produtor",
+    "description": "Formulário de cadastro de produtores"
+  },
+  {
+    "name": "Clima",
+    "path": "/wire/Produtor/clima.html",
+    "category": "Módulo do Produtor",
+    "description": "Informações climáticas"
+  },
+  {
+    "name": "Funcionalidades (Produtor)",
+    "path": "/wire/Produtor/features_wire.html",
+    "category": "Módulo do Produtor",
+    "description": "Recursos para produtores"
+  },
+  {
+    "name": "Funcionalidades v2",
+    "path": "/wire/Produtor/features_wire_v2.html",
+    "category": "Módulo do Produtor",
+    "description": "Atualização dos recursos"
+  },
+  {
+    "name": "Home do Produtor",
+    "path": "/wire/Produtor/home_wire.html",
+    "category": "Módulo do Produtor",
+    "description": "Página inicial do produtor"
+  },
+  {
+    "name": "Inserção de Dados",
+    "path": "/wire/Produtor/input_dados_wire.html",
+    "category": "Módulo do Produtor",
+    "description": "Formulário de cadastro de informações"
+  },
+  {
+    "name": "Login",
+    "path": "/wire/Produtor/login_wire.html",
+    "category": "Módulo do Produtor",
+    "description": "Página de autenticação"
+  },
+  {
+    "name": "Preços (Produtor)",
+    "path": "/wire/Produtor/pricing_wire.html",
+    "category": "Módulo do Produtor",
+    "description": "Planos para produtores"
+  }
+]

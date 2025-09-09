@@ -85,8 +85,11 @@ const MermaidDiagram: React.FC<{ children: string }> = ({ children }) => {
         if (ref.current) {
           ref.current.innerHTML = `
             <div style="background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 16px;">
-              <div style="color: #2b6cb0; font-weight: 600; margin-bottom: 8px; font-size: 14px;">
-                📊 Diagrama Mermaid (código fonte)
+              <div style="color: #2b6cb0; font-weight: 600; margin-bottom: 8px; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                <svg style="width: 16px; height: 16px; fill: #2b6cb0;" viewBox="0 0 24 24">
+                  <path d="M22 21H2L4 19L6.5 16.5L8.5 17.5L11 15L13.5 17.5L16.5 14.5L19 17L22 21ZM3.5 19H20.5L19 17.5L16.5 20.5L13.5 17.5L11 20L8.5 17.5L6.5 20.5L3.5 19Z"/>
+                </svg>
+                Diagrama Mermaid (código fonte)
               </div>
               <pre style="margin: 0; font-family: Monaco, monospace; font-size: 13px; line-height: 1.4; color: #2d3748; white-space: pre-wrap;">${children}</pre>
             </div>

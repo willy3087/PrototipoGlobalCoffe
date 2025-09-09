@@ -32,7 +32,7 @@ const meta: Meta = {
     }
   },
   decorators: [
-    (Story: StoryFn) => (
+    (Story: Story) => (
       <ChakraProvider>
         <ThemeProvider>
           <Story />

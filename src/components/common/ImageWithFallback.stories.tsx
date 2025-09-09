@@ -16,7 +16,7 @@ const meta: Meta<typeof ImageWithFallback> = {
     }
   },
   decorators: [
-    (Story: StoryFn) => (
+    (Story: Story) => (
       <ChakraProvider theme={theme}>
         <ThemeProvider>
           <Box p={4}>
