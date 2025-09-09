@@ -183,7 +183,7 @@ const Documents: React.FC = () => {
         return <MarkdownViewer content={documentContent} fileName={selectedDocument.name} />;
       
       case 'docx':
-        return <DocxViewer content={documentContent} fileName={selectedDocument.name} filePath={selectedDocument.path} />;
+        return <DocxViewer content={documentContent} fileName={selectedDocument.name} filePath={`/doc/${selectedDocument.path}`} />;
       
       case 'mmd':
         return <MermaidViewer content={documentContent} fileName={selectedDocument.name} />;

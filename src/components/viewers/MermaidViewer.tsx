@@ -6,9 +6,10 @@ import { BaseViewer } from '../common/BaseViewer';
 interface MermaidViewerProps {
   content: string;
   fileName?: string;
+  standalone?: boolean; // Para controlar se deve usar BaseViewer ou não
 }
 
-export const MermaidViewer: React.FC<MermaidViewerProps> = ({ content, fileName }) => {
+export const MermaidViewer: React.FC<MermaidViewerProps> = ({ content, fileName, standalone = true }) => {
   const diagramRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string>('');
@@ -122,111 +123,116 @@ export const MermaidViewer: React.FC<MermaidViewerProps> = ({ content, fileName 
     renderDiagram();
   }, [content]);
 
-  return (
-    <BaseViewer>
-      <Box maxW="6xl" mx="auto">
-        {fileName && (
-          <Box mb={6} pb={4} borderBottom="1px solid" borderColor="gray.200">
-            <Heading as="h1" size="xl" color="gray.900">{fileName}</Heading>
-            <Text fontSize="sm" color="gray.500" mt={1}>Diagrama Mermaid</Text>
-          </Box>
-        )}
-
-        {isLoading && (
-          <Box textAlign="center" py={8}>
-            <Spinner size="lg" color="blue.500" />
-            <Text ml={2} color="gray.600" mt={2}>Carregando diagrama...</Text>
-          </Box>
-        )}
-
-        {error && (
-          <Alert status="error" mb={4}>
-            <AlertIcon />
-            <strong>Erro:</strong> {error}
-          </Alert>
-        )}
-
-        {/* Controles de Zoom */}
-        <Box mb={4}>
-          <HStack spacing={2}>
-            <Tooltip label="Zoom In">
-              <IconButton
-                aria-label="Zoom in"
-                icon={<AddIcon />}
-                onClick={handleZoomIn}
-                size="sm"
-                variant="outline"
-              />
-            </Tooltip>
-            <Tooltip label="Zoom Out">
-              <IconButton
-                aria-label="Zoom out"
-                icon={<MinusIcon />}
-                onClick={handleZoomOut}
-                size="sm"
-                variant="outline"
-              />
-            </Tooltip>
-            <Button onClick={handleResetZoom} size="sm" variant="outline">
-              Resetar
-            </Button>
-            <Text fontSize="sm" color="gray.600">
-              {Math.round(scale * 100)}%
-            </Text>
-            <Text fontSize="sm" color="gray.500">
-              Arraste para mover • Scroll para zoom
-            </Text>
-          </HStack>
+  const renderContent = () => (
+    <Box maxW={standalone ? "6xl" : "full"} mx="auto">
+      {fileName && (
+        <Box mb={6} pb={4} borderBottom="1px solid" borderColor="gray.200">
+          <Heading as="h1" size="xl" color="gray.900">{fileName}</Heading>
+          <Text fontSize="sm" color="gray.500" mt={1}>Diagrama Mermaid</Text>
         </Box>
+      )}
 
-        <Box 
-          ref={containerRef}
-          position="relative"
-          minH="300px" 
-          bg="white" 
-          border="1px solid" 
-          borderColor="gray.200" 
-          borderRadius="lg"
-          overflow="hidden"
-          cursor={isDragging ? 'grabbing' : 'grab'}
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
-          onMouseLeave={handleMouseUp}
-          onWheel={handleWheel}
-        >
-          <Box 
-            ref={diagramRef}
-            display="flex" 
-            justifyContent="center" 
-            alignItems="center" 
-            minH="300px"
-            transform={`translate(${position.x}px, ${position.y}px) scale(${scale})`}
-            transformOrigin="center"
-            transition={isDragging ? 'none' : 'transform 0.1s ease-out'}
-          />
+      {isLoading && (
+        <Box textAlign="center" py={8}>
+          <Spinner size="lg" color="blue.500" />
+          <Text ml={2} color="gray.600" mt={2}>Carregando diagrama...</Text>
         </Box>
+      )}
 
-        {/* Mostrar código fonte em uma seção colapsável */}
-        <Box mt={6} bg="gray.50" borderRadius="lg">
-          <details>
-            <summary style={{ 
-              cursor: 'pointer', 
-              padding: '16px', 
-              fontWeight: 500, 
-              color: '#4A5568',
-              borderRadius: '8px'
-            }}>
-              Ver código fonte
-            </summary>
-            <Box p={4} pt={0}>
-              <Box as="pre" bg="white" border="1px solid" borderColor="gray.200" borderRadius="md" p={3} fontSize="sm" fontFamily="mono" overflowX="auto">
-                {content}
-              </Box>
-            </Box>
-          </details>
-        </Box>
+      {error && (
+        <Alert status="error" mb={4}>
+          <AlertIcon />
+          <strong>Erro:</strong> {error}
+        </Alert>
+      )}
+
+      {/* Controles de Zoom */}
+      <Box mb={4}>
+        <HStack spacing={2}>
+          <Tooltip label="Zoom In">
+            <IconButton
+              aria-label="Zoom in"
+              icon={<AddIcon />}
+              onClick={handleZoomIn}
+              size="sm"
+              variant="outline"
+            />
+          </Tooltip>
+          <Tooltip label="Zoom Out">
+            <IconButton
+              aria-label="Zoom out"
+              icon={<MinusIcon />}
+              onClick={handleZoomOut}
+              size="sm"
+              variant="outline"
+            />
+          </Tooltip>
+          <Button onClick={handleResetZoom} size="sm" variant="outline">
+            Resetar
+          </Button>
+          <Text fontSize="sm" color="gray.600">
+            {Math.round(scale * 100)}%
+          </Text>
+          <Text fontSize="sm" color="gray.500">
+            Arraste para mover • Scroll para zoom
+          </Text>
+        </HStack>
       </Box>
+
+      <Box 
+        ref={containerRef}
+        position="relative"
+        bg="white" 
+        border="1px solid" 
+        borderColor="gray.200" 
+        borderRadius="lg"
+        overflow="hidden"
+        cursor={isDragging ? 'grabbing' : 'grab'}
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={handleMouseUp}
+        onMouseLeave={handleMouseUp}
+        onWheel={handleWheel}
+      >
+        <Box 
+          ref={diagramRef}
+          display="flex" 
+          justifyContent="center" 
+          alignItems="center" 
+          p={4}
+          transform={`translate(${position.x}px, ${position.y}px) scale(${scale})`}
+          transformOrigin="center"
+          transition={isDragging ? 'none' : 'transform 0.1s ease-out'}
+        />
+      </Box>
+
+      {/* Mostrar código fonte em uma seção colapsável */}
+      <Box mt={6} bg="gray.50" borderRadius="lg">
+        <details>
+          <summary style={{ 
+            cursor: 'pointer', 
+            padding: '16px', 
+            fontWeight: 500, 
+            color: '#4A5568',
+            borderRadius: '8px'
+          }}>
+            Ver código fonte
+          </summary>
+          <Box p={4} pt={0}>
+            <Box as="pre" bg="white" border="1px solid" borderColor="gray.200" borderRadius="md" p={3} fontSize="sm" fontFamily="mono" overflowX="auto">
+              {content}
+            </Box>
+          </Box>
+        </details>
+      </Box>
+    </Box>
+  );
+
+  return standalone ? (
+    <BaseViewer>
+      {renderContent()}
     </BaseViewer>
+  ) : (
+    renderContent()
   );
 };

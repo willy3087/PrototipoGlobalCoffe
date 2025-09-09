@@ -1,9 +1,52 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import fs from 'fs';
+import { Plugin } from 'vite';
+
+// Plugin para servir arquivos PDF corretamente
+function pdfServePlugin(): Plugin {
+  return {
+    name: 'pdf-serve',
+    configureServer(server) {
+      server.middlewares.use('/doc', (req, res, next) => {
+        if (req.url && req.url.endsWith('.pdf')) {
+          try {
+            // Decodifica a URL para lidar com caracteres especiais
+            const decodedUrl = decodeURIComponent(req.url);
+            const filePath = path.join(process.cwd(), 'public', 'doc', decodedUrl.replace('/doc/', ''));
+            
+            console.log('PDF Middleware - Tentando servir:', filePath);
+            
+            if (fs.existsSync(filePath)) {
+              const pdfBuffer = fs.readFileSync(filePath);
+              res.setHeader('Content-Type', 'application/pdf');
+              res.setHeader('Content-Length', pdfBuffer.length.toString());
+              res.setHeader('Cache-Control', 'public, max-age=3600');
+              res.setHeader('Accept-Ranges', 'bytes');
+              res.end(pdfBuffer);
+              return;
+            } else {
+              console.log('PDF não encontrado:', filePath);
+              res.statusCode = 404;
+              res.end('PDF not found');
+              return;
+            }
+          } catch (error) {
+            console.error('Erro ao servir PDF:', error);
+            res.statusCode = 500;
+            res.end('Internal Server Error');
+            return;
+          }
+        }
+        next();
+      });
+    },
+  };
+}
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), pdfServePlugin()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -23,7 +66,12 @@ export default defineConfig({
   mode: 'development',
   server: {
     port: 5173,
-    open: true
+    open: true,
+    middlewareMode: false,
+    fs: {
+      // Allow serving files from one level up to the project root
+      allow: ['..']
+    }
   },
   build: {
     outDir: 'dist',
