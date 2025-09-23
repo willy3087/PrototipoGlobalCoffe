@@ -2,7 +2,7 @@
 ## Documentação Completa dos Componentes
 
 <div style="text-align: center; color: #666; font-style: italic; margin: 20px 0;">
-Documentação gerada automaticamente em sexta-feira, 5 de setembro de 2025
+Documentação gerada automaticamente em terça-feira, 23 de setembro de 2025
 </div>
 
 ---

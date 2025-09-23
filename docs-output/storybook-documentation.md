@@ -1,6 +1,6 @@
 # GlobalCoffee Design System - Documentação Completa
 
-*Documentação gerada automaticamente em 05/09/2025*
+*Documentação gerada automaticamente em 23/09/2025*
 
 ## Sumário
 
