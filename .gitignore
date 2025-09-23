@@ -53,7 +53,14 @@ Thumbs.db
 /.claude
 
 # Local Netlify folder
-.netlify
+.netlify/
 
 *storybook.log
 storybook-static
+.elai
+.roo
+.storybook
+.youtrack-temp
+.elaimodes
+netlify.toml
+docs-output
