@@ -24,6 +24,7 @@ type FileStatus = {
 };
 
 interface DocxViewerProps {
+  content?: string;
   fileName?: string;
   filePath?: string;
 }

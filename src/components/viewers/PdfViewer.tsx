@@ -175,8 +175,8 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({ filePath, fileName }) => {
           borderRadius="lg"
           bg="white"
           title={`PDF: ${fileName || 'Documento'}`}
-          onError={(e) => {
-            console.error('Erro ao carregar o iframe do PDF:', e);
+          onError={() => {
+            console.error('Erro ao carregar o iframe do PDF');
             setError('Não foi possível carregar a visualização do PDF');
           }}
         />
